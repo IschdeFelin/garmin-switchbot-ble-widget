@@ -1,0 +1,42 @@
+import Toybox.Graphics;
+import Toybox.WatchUi;
+import Toybox.Lang;
+
+(:glance)
+class SwitchBotOutdoorMeterGlanceView extends WatchUi.GlanceView {
+    private var _temperature = 20.6;
+    private var _humidity = 45;
+
+    function initialize() {
+        GlanceView.initialize();
+    }
+
+    // Update the glance view
+    function onUpdate(dc as Dc) as Void {
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+
+        // get dimensions for centering
+        var startX = dc.getWidth() * 0.075;
+        var centerY = dc.getHeight() / 2;
+
+        // prepare default string to draw
+        var glanceStr = "--.-°C | --%";
+
+        // update string if data is available
+        if (_temperature != null && _humidity != null) {
+            glanceStr = _temperature.format("%.1f") + "°C | " + _humidity.format("%d") + "%";
+        }
+
+        // draw the text vertically centered
+        dc.drawText(startX, centerY, Graphics.FONT_GLANCE, glanceStr, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // Called when BLE data is updated
+    function onBleDataUpdate(temperature as Lang.Float or Null, humidity as Lang.Integer or Null) as Void {
+        _temperature = temperature;
+        _humidity = humidity;
+        
+        // Trigger a view update to reflect new data
+        WatchUi.requestUpdate();
+    }
+}
