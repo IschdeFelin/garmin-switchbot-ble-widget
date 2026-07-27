@@ -23,14 +23,31 @@ class SwitchBotOutdoorMeterView extends WatchUi.View {
         var font = Graphics.FONT_LARGE;
         var fontHeight = dc.getFontHeight(font);
 
-        // prepare default strings to draw
+        // get the temperature unit from the user preferences
+        var useFahrenheit = isUsingFahrenheit();
+
+        // prepare default temperature string to draw
         var tempStr = "--.- °C";
+        if (useFahrenheit) {
+            tempStr = "--.- °F";
+        }
+
+        // prepare default humidity string to draw
         var humStr = "-- %";
 
-        // update strings if data is available
+        // update temperature string if data is available
         if (_temperature != null) {
-            tempStr = _temperature.format("%.1f") + " °C";
+            var displayTemp = _temperature;
+            var tempUnit = "°C";
+
+            if (useFahrenheit) {
+                displayTemp = convertCelsiusToFahrenheit(_temperature);
+                tempUnit = "°F";
+            }
+            tempStr = displayTemp.format("%.1f") + " " + tempUnit;
         }
+
+        // update humidity string if data is available
         if (_humidity != null) {
             humStr = _humidity.format("%d") + " %";
         }

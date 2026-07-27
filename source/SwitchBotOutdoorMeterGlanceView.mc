@@ -19,12 +19,24 @@ class SwitchBotOutdoorMeterGlanceView extends WatchUi.GlanceView {
         var startX = dc.getWidth() * 0.075;
         var centerY = dc.getHeight() / 2;
 
+        // get the temperature unit from the user preferences
+        var useFahrenheit = isUsingFahrenheit();
+
         // prepare default string to draw
         var glanceStr = "--.-°C | --%";
+        if (useFahrenheit) {
+            glanceStr = "--.-°F | --%";
+        }
 
-        // update string if data is available
+        // update glance string if data is available
         if (_temperature != null && _humidity != null) {
-            glanceStr = _temperature.format("%.1f") + "°C | " + _humidity.format("%d") + "%";
+            var displayTemp = _temperature;
+            var tempUnit = "°C";
+            if (useFahrenheit) {
+                displayTemp = convertCelsiusToFahrenheit(_temperature);
+                tempUnit = "°F";
+            }
+            glanceStr = displayTemp.format("%.1f") + tempUnit + " | " + _humidity.format("%d") + "%";
         }
 
         // draw the text vertically centered

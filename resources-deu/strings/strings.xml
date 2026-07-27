@@ -1,4 +1,9 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <string id="macAddress">Sensor MAC Addresse</string>
-    <string id="macAddressPrompt">MAC Addresse zum Filtern. Format aa:bb:cc:dd:ee:ff"</string>
+    <string id="macAddressPrompt">MAC Adresse zum Filtern. Format "aa:bb:cc:dd:ee:ff"</string>
+    <string id="temperatureUnit">Temperatureinheit</string>
+    <string id="temperatureUnitPrompt">Wähle eine Temperatureinheit</string>
+    <string id="unitDefault">Standard (Gerät)</string>
+    <string id="unitCelsius">Celsius</string>
+    <string id="unitFahrenheit">Fahrenheit</string>
 </strings>
