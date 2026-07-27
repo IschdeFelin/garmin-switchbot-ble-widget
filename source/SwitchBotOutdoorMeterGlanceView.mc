@@ -4,8 +4,8 @@ import Toybox.Lang;
 
 (:glance)
 class SwitchBotOutdoorMeterGlanceView extends WatchUi.GlanceView {
-    private var _temperature = 20.6;
-    private var _humidity = 45;
+    private var _temperature = null;
+    private var _humidity = null;
 
     function initialize() {
         GlanceView.initialize();
